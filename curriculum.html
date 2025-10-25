@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1 class="logo">Sign<span>Learn</span></h1>
+        <nav>
+            <ul>
+                <!-- <li><a href="login.html" class="login-button">Login</a></li> -->
+
+                <li><a href="index.html">Home</a></li>
+                <li><a href="curriculum.html">Curriculum</a></li>
+                <li><a href="dictionary.html">Dictionary</a></li>
+                <li><a href="progress.html">Progress</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Curriculum Section -->
+    <div id="resumeBanner" style="display:none; background:#fff3cd; padding:12px; border:1px solid #ffeeba; margin:16px; border-radius:6px;">
+        <strong>Continue where you left off</strong>
+        <button id="resumeBtn" style="margin-left:12px; padding:6px 10px;">Continue</button>
+        <button id="dismissResume" style="margin-left:8px; padding:6px 10px; background:transparent; border:none; cursor:pointer;">Dismiss</button>
+    </div>
+    <section id="curriculum" class="hero black">
+        <div class="hero-content">
+            <h2 style="margin-top:2rem;">Structured Curriculum</h2>
+            <div class="curriculum-grid">
+                <div class="card" onclick="openPage('vid.html', 'vid.html')">
+                    <i class="fas fa-video"></i>
+                    <h3>Video Tutorials</h3>
+                    <p>Learn from expert instructors with step-by-step video lessons.</p>
+                    <button class="cta-button">Watch Videos</button>
+                </div>
+                <div class="card" onclick="openPage('levels.html', 'levels.html')">
+                    <i class="fas fa-pencil-alt"></i>
+                    <h3>Interactive Exercises</h3>
+                    <p>Practice what you learn with hands-on exercises.</p>
+                    <button class="cta-button">Start Exercises</button>
+                </div>
+                <div class="card" onclick="openPage('quiz.html', 'quiz.html')">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Quizzes</h3>
+                    <p>Test your knowledge with quizzes after each lesson.</p>
+                    <button class="cta-button">Take Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- 
+ Chat Pop-up Window -->
+<!-- <div class="chat-popup" id="chatPopup">
+    <div class="chat-header">
+        Chat Support
+        <span style="float: right; cursor: pointer;" onclick="toggleChatPopup()">&times;</span>
+    </div>
+    <div class="chat-body" id="chatBody">
+        <p><strong>Support Bot:</strong> Hello! How can I assist you today?</p>
+    </div>
+    <div class="chat-footer">
+        <input type="text" id="chatInput" placeholder="Type your message...">
+        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div> --> 
+    <script>
+        function openPage(url) {
+            // save last visited and navigate
+            try{ localStorage.setItem('signlearn_lastVisited', url); }catch(e){}
+            window.location.href = url;
+        }
+    </script>
+
+    <script>
+        // Enhanced openPage that accepts url and store key
+        function openPage(url, key){
+            try{ localStorage.setItem('signlearn_lastVisited', url); }catch(e){}
+            window.location.href = url;
+        }
+
+        // Show resume banner if user came from home CTA
+        (function(){
+            const resume = localStorage.getItem('signlearn_resume');
+            const last = localStorage.getItem('signlearn_lastVisited');
+            const banner = document.getElementById('resumeBanner');
+            const resumeBtn = document.getElementById('resumeBtn');
+            const dismiss = document.getElementById('dismissResume');
+            if(resume && last && banner){
+                banner.style.display = 'block';
+                resumeBtn.addEventListener('click', function(){
+                    // go to last visited or progress
+                    window.location.href = last || 'progress.html';
+                });
+                dismiss.addEventListener('click', function(){
+                    banner.style.display = 'none';
+                    localStorage.removeItem('signlearn_resume');
+                });
+            }
+        })();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Tracking - SignLearn</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .progress-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .progress-section {
+            background-color: rgba(0,0,0,0.1);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(212, 12, 12, 0.884);
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            padding-bottom: 10px;
+        }
+        
+        .progress-title {
+            font-size: 1.5rem;
+            color: #e50914;
+            margin: 0;
+        }
+        
+        .progress-bar-container {
+            background-color: rgba(0,0,0,0.1);
+            border-radius: 10px;
+            height: 20px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        
+        
+        
+        .progress-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            flex: 1;
+            min-width: 200px;
+            background-color: rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #007bff;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .recent-activity {
+            margin-top: 20px;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0,0,0,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #007bff;
+        }
+        
+        .activity-details {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .activity-time {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        .activity-score {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .achievement {
+            background-color: rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .achievement.locked {
+            opacity: 0.6;
+        }
+        
+        .achievement-icon {
+            font-size: 2rem;
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+        
+        .achievement-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .achievement-desc {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .locked-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #f44336;
+            color: rgba(0,0,0,0.1);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+        
+        @media (max-width: 768px) {
+            .progress-stats {
+                flex-direction: column;
+            }
+            
+            .stat-card {
+                min-width: 100%;
+            }
+            
+            .achievement-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>SignLearn</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="curriculum.html">Curriculum</a></li>
+                <li><a href="dictionary.html">Dictionary</a></li>
+                <li><a href="progress.html">Progress</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero black">
+        <div class="hero-content">
+            <h2>Your Learning Progress</h2>
+            <p>Track your journey in mastering sign language</p>
+        </div>
+    </section>
+
+    <div class="progress-container">
+        <div class="progress-section">
+            <div class="progress-header">
+                <h3 class="progress-title">Overall Progress</h3>
+                <span id="overallPercentage">42%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="overallProgressBar" style="width: 42%;"></div>
+            </div>
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="lessonsCompleted">12</div>
+                    <div class="stat-label">Lessons Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="exercisesCompleted">8</div>
+                    <div class="stat-label">Exercises Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="quizzesTaken">5</div>
+                    <div class="stat-label">Quizzes Taken</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="averageScore">85%</div>
+                    <div class="stat-label">Average Score</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-header">
+                <h3 class="progress-title">Quiz Performance</h3>
+            </div>
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="quizHighScore">95%</div>
+                    <div class="stat-label">Highest Quiz Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="quizAverage">78%</div>
+                    <div class="stat-label">Average Quiz Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="quizzesPassed">4</div>
+                    <div class="stat-label">Quizzes Passed</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-header">
+                <h3 class="progress-title">Recent Activity</h3>
+            </div>
+            <div class="recent-activity" id="recentActivityList">
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="activity-details">
+                        <div class="activity-title">Completed Quiz: Basics of Sign Language</div>
+                        <div class="activity-time">Today, 2:30 PM</div>
+                    </div>
+                    <div class="activity-score">85%</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <div class="activity-details">
+                        <div class="activity-title">Completed Exercise: Common Greetings</div>
+                        <div class="activity-time">Yesterday, 4:15 PM</div>
+                    </div>
+                    <div class="activity-score">100%</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="activity-details">
+                        <div class="activity-title">Watched Lesson: Introduction to ASL</div>
+                        <div class="activity-time">2 days ago, 10:20 AM</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-header">
+                <h3 class="progress-title">Achievements</h3>
+            </div>
+            <div class="achievement-grid" id="achievementsList">
+                <div class="achievement">
+                    <div class="achievement-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="achievement-title">First Steps</div>
+                    <div class="achievement-desc">Complete your first lesson</div>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="achievement-title">Perfect Score</div>
+                    <div class="achievement-desc">Get 100% on any quiz</div>
+                </div>
+                <div class="achievement locked">
+                    <div class="locked-badge">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="achievement-title">Master Signer</div>
+                    <div class="achievement-desc">Complete all lessons</div>
+                </div>
+                <div class="achievement locked">
+                    <div class="locked-badge">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <div class="achievement-title">Quiz Champion</div>
+                    <div class="achievement-desc">Pass all quizzes with 90%+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to load user progress from localStorage
+        function loadUserProgress() {
+            // Try to get progress data from localStorage
+            let progressData = localStorage.getItem('signlearn_progress');
+            
+            // If no data exists, create default data
+            if (!progressData) {
+                // Default progress data
+                const defaultProgress = {
+                    overallPercentage: 42,
+                    lessonsCompleted: 12,
+                    exercisesCompleted: 8,
+                    quizzesTaken: 5,
+                    averageScore: 85,
+                    quizHighScore: 95,
+                    quizAverage: 78,
+                    quizzesPassed: 4,
+                    recentActivity: [
+                        {
+                            type: 'quiz',
+                            title: 'Completed Quiz: Basics of Sign Language',
+                            time: 'Today, 2:30 PM',
+                            score: 85
+                        },
+                        {
+                            type: 'exercise',
+                            title: 'Completed Exercise: Common Greetings',
+                            time: 'Yesterday, 4:15 PM',
+                            score: 100
+                        },
+                        {
+                            type: 'lesson',
+                            title: 'Watched Lesson: Introduction to ASL',
+                            time: '2 days ago, 10:20 AM'
+                        }
+                    ],
+                    achievements: [
+                        {
+                            title: 'First Steps',
+                            description: 'Complete your first lesson',
+                            icon: 'star',
+                            unlocked: true
+                        },
+                        {
+                            title: 'Perfect Score',
+                            description: 'Get 100% on any quiz',
+                            icon: 'award',
+                            unlocked: true
+                        },
+                        {
+                            title: 'Master Signer',
+                            description: 'Complete all lessons',
+                            icon: 'trophy',
+                            unlocked: false
+                        },
+                        {
+                            title: 'Quiz Champion',
+                            description: 'Pass all quizzes with 90%+',
+                            icon: 'medal',
+                            unlocked: false
+                        }
+                    ]
+                };
+                
+                // Save default data to localStorage
+                try {
+                    localStorage.setItem('signlearn_progress', JSON.stringify(defaultProgress));
+                    progressData = JSON.stringify(defaultProgress);
+                } catch (e) {
+                    console.error('Error saving to localStorage:', e);
+                }
+            }
+            
+            return JSON.parse(progressData);
+        }
+        
+        // Function to update the UI with progress data
+        function updateProgressUI(data) {
+            // Update overall progress
+            document.getElementById('overallPercentage').textContent = data.overallPercentage + '%';
+            document.getElementById('overallProgressBar').style.width = data.overallPercentage + '%';
+            
+            // Update stats
+            document.getElementById('lessonsCompleted').textContent = data.lessonsCompleted;
+            document.getElementById('exercisesCompleted').textContent = data.exercisesCompleted;
+            document.getElementById('quizzesTaken').textContent = data.quizzesTaken;
+            document.getElementById('averageScore').textContent = data.averageScore + '%';
+            
+            // Update quiz performance
+            document.getElementById('quizHighScore').textContent = data.quizHighScore + '%';
+            document.getElementById('quizAverage').textContent = data.quizAverage + '%';
+            document.getElementById('quizzesPassed').textContent = data.quizzesPassed;
+            
+            // Update recent activity
+            const activityList = document.getElementById('recentActivityList');
+            activityList.innerHTML = '';
+            
+            data.recentActivity.forEach(activity => {
+                const activityItem = document.createElement('div');
+                activityItem.className = 'activity-item';
+                
+                let iconClass = 'fas fa-book';
+                if (activity.type === 'quiz') iconClass = 'fas fa-question-circle';
+                if (activity.type === 'exercise') iconClass = 'fas fa-pencil-alt';
+                if (activity.type === 'lesson') iconClass = 'fas fa-video';
+                
+                activityItem.innerHTML = `
+                    <div class="activity-icon">
+                        <i class="${iconClass}"></i>
+                    </div>
+                    <div class="activity-details">
+                        <div class="activity-title">${activity.title}</div>
+                        <div class="activity-time">${activity.time}</div>
+                    </div>
+                    ${activity.score ? `<div class="activity-score">${activity.score}%</div>` : ''}
+                `;
+                
+                activityList.appendChild(activityItem);
+            });
+            
+            // Update achievements
+            const achievementsList = document.getElementById('achievementsList');
+            achievementsList.innerHTML = '';
+            
+            data.achievements.forEach(achievement => {
+                const achievementItem = document.createElement('div');
+                achievementItem.className = achievement.unlocked ? 'achievement' : 'achievement locked';
+                
+                achievementItem.innerHTML = `
+                    ${!achievement.unlocked ? '<div class="locked-badge"><i class="fas fa-lock"></i></div>' : ''}
+                    <div class="achievement-icon">
+                        <i class="fas fa-${achievement.icon}"></i>
+                    </div>
+                    <div class="achievement-title">${achievement.title}</div>
+                    <div class="achievement-desc">${achievement.description}</div>
+                `;
+                
+                achievementsList.appendChild(achievementItem);
+            });
+        }
+        
+        // Function to update progress when a new activity is completed
+        function updateProgress(activityType, activityTitle, score = null) {
+            const progressData = loadUserProgress();
+            const now = new Date();
+            
+            // Format the time
+            const timeString = `${now.toLocaleDateString()} ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
+            
+            // Create new activity entry
+            const newActivity = {
+                type: activityType,
+                title: activityTitle,
+                time: timeString
+            };
+            
+            if (score !== null) {
+                newActivity.score = score;
+            }
+            
+            // Update stats based on activity type
+            if (activityType === 'lesson') {
+                progressData.lessonsCompleted++;
+            } else if (activityType === 'exercise') {
+                progressData.exercisesCompleted++;
+            } else if (activityType === 'quiz') {
+                progressData.quizzesTaken++;
+                
+                // Update quiz stats
+                if (score !== null) {
+                    // Update high score if needed
+                    if (score > progressData.quizHighScore) {
+                        progressData.quizHighScore = score;
+                    }
+                    
+                    // Recalculate average
+                    const totalScore = progressData.quizAverage * (progressData.quizzesTaken - 1) + score;
+                    progressData.quizAverage = Math.round(totalScore / progressData.quizzesTaken);
+                    
+                    // Update quizzes passed
+                    if (score >= 70) {
+                        progressData.quizzesPassed++;
+                    }
+                }
+            }
+            
+            // Add to recent activity (keep only the 5 most recent)
+            progressData.recentActivity.unshift(newActivity);
+            if (progressData.recentActivity.length > 5) {
+                progressData.recentActivity.pop();
+            }
+            
+            // Recalculate overall percentage
+            const totalActivities = progressData.lessonsCompleted + progressData.exercisesCompleted + progressData.quizzesTaken;
+            const maxActivities = 30; // Assuming there are 30 total activities in the curriculum
+            progressData.overallPercentage = Math.round((totalActivities / maxActivities) * 100);
+            
+            // Check for achievements
+            if (progressData.lessonsCompleted >= 1) {
+                progressData.achievements[0].unlocked = true;
+            }
+            
+            if (score === 100) {
+                progressData.achievements[1].unlocked = true;
+            }
+            
+            if (progressData.lessonsCompleted >= 20) {
+                progressData.achievements[2].unlocked = true;
+            }
+            
+            // Save updated progress
+            try {
+                localStorage.setItem('signlearn_progress', JSON.stringify(progressData));
+            } catch (e) {
+                console.error('Error saving to localStorage:', e);
+            }
+            
+            // Update UI
+            updateProgressUI(progressData);
+        }
+        
+        // Initialize progress on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressData = loadUserProgress();
+            updateProgressUI(progressData);
+            
+            // Example of how to update progress when a new activity is completed
+            // This would typically be called from other pages when activities are completed
+            // updateProgress('quiz', 'Completed Quiz: Advanced Signs', 92);
+        });
+        
+        // Function to reset progress (for testing)
+        function resetProgress() {
+            localStorage.removeItem('signlearn_progress');
+            location.reload();
+        }
+    </script>
+</body>
+</html>
